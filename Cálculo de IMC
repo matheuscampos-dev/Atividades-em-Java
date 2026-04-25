@@ -1,0 +1,34 @@
+import java.text.DecimalFormat;
+import java.util.Scanner;
+
+public class C06EX04 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        DecimalFormat df = new DecimalFormat("0.00");
+        String nome;
+        double peso, altura;
+        System.out.print("Informe seu nome: ");
+        nome = teclado.nextLine();
+        System.out.print("Informe seu peso em quilos: ");
+        peso = teclado.nextDouble();
+        System.out.print("Informe sua altura em metros: ");
+        altura = teclado.nextDouble();
+        double imc = peso / (altura * altura);
+        if (imc < 18) {
+            System.out.print(nome + ", seu IMC está igual a " + df.format(imc) + ", ou seja, você está desnutrido/a.");
+            teclado.close();
+        } else if (imc < 20) {
+            System.out.print(nome + ", seu IMC está igual a " + df.format(imc) + ", ou seja, você está abaixo do peso.");
+            teclado.close();
+        } else if (imc >= 20 && imc <= 25) {
+            System.out.print(nome + ", seu IMC está igual a " + df.format(imc) + ", ou seja, você está no peso ideal.");
+            teclado.close();
+        } else if (imc > 25 && imc <= 27) {
+            System.out.print(nome + ", seu IMC está igual a " + df.format(imc) + ", ou seja, você está acima do peso.");
+            teclado.close();
+        } else if (imc > 27) {
+            System.out.print(nome + ", seu IMC está igual a " + df.format(imc) + ", ou seja, você está obeso/a.");
+            teclado.close();
+        }
+    }
+}
