@@ -1,0 +1,18 @@
+import java.util.Scanner;
+
+public class C06EX08 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        String nome;
+        double altura;
+        System.out.print("Informe o seu nome: ");
+        nome = teclado.nextLine();
+        System.out.print("Informe a sua altura em metros: ");
+        altura = teclado.nextDouble();
+        double pesoMinimo = 20 * altura * altura;
+        double pesoMaximo = 25 * altura * altura;
+        System.out.println("O peso mínimo para estar no dentro da faixa ideal da tabela do IMC é igual a " + pesoMinimo + ".");
+        System.out.println("O peso máximo para estar no dentro da faixa ideal da tabela do IMC é igual a " + pesoMaximo + ".");
+        teclado.close();
+    }
+}
