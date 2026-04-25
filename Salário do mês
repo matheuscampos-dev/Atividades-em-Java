@@ -1,0 +1,24 @@
+import java.text.DecimalFormat;
+import java.util.Scanner;
+
+public class C06EX03 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        DecimalFormat df = new DecimalFormat("0.00");
+        double salario = 240, vendas, salarioDoMes;
+        System.out.print("Informe o valor total das vendas do mês relizadas pelo vendedor em reais: ");
+        vendas = teclado.nextDouble();
+        if (vendas <= 1000) {
+            System.out.print("O salário do mês do vendedor foi igual a R$240,00.");
+            teclado.close();
+        } else if (vendas <= 10000) {
+            salarioDoMes = vendas * 0.1 + 240;
+            System.out.print("O salário do mês do vendedor foi igual a R$" + df.format(salarioDoMes) + ".");
+            teclado.close();
+        } else if (vendas > 10000) {
+            salarioDoMes = salario + 1000;
+            System.out.print("O salário do mês do vendedor foi igual a R$" + df.format(salarioDoMes) + ".");
+            teclado.close();
+        }
+    }
+}
