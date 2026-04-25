@@ -1,0 +1,26 @@
+import java.util.Scanner;
+import java.text.DecimalFormat;
+
+public class C06EX01 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        DecimalFormat df = new DecimalFormat("#0.00");
+        int x;
+        double funcaoX = 0;
+        System.out.print("Escreva o valor de x na função: ");
+        while (!teclado.hasNextInt()) {
+            System.out.print("Digite um número inteiro válido: ");
+            teclado.next();
+        }
+        x = teclado.nextInt();
+        if (x < 4) {
+            funcaoX = (5 * x + 3) / Math.sqrt(16 - x * x);
+        } else if (x == 4) {
+            funcaoX = 0;
+        } else if (x > 4) {
+            funcaoX = (5 * x + 3) / Math.sqrt(x * x - 16);
+        }
+        System.out.println("O resultado da função em que x é igual a " + x + " é equivalente a " + df.format(funcaoX) + ".");
+        teclado.close();
+    }
+}
