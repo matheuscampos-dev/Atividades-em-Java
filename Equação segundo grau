@@ -1,0 +1,31 @@
+import java.text.DecimalFormat;
+import java.util.Scanner;
+
+public class C06EX06 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        DecimalFormat df = new DecimalFormat("0.00");
+        double valorA, valorB, valorC, delta;
+        System.out.print("Informe o valor de A da equação de segundo grau: ");
+        valorA = teclado.nextDouble();
+        while (valorA == 0) {
+            System.out.println("Essa não é uma equação de segundo grau.");
+            System.out.print("Informe um valor de A diferente de 0: ");
+            valorA = teclado.nextDouble();
+        }
+        System.out.print("Informe o valor de B da equação de segundo grau: ");
+        valorB = teclado.nextDouble();
+        System.out.print("Informe o valor de C da equação de segundo grau: ");
+        valorC = teclado.nextDouble();
+        delta = valorB * valorB - 4 * valorA * valorC;
+        double x1, x2;
+        if (delta < 0) {
+            System.out.print("Essa equação de segundo grau não possui raízes.");
+        } else {
+            x1 = (-valorB + Math.sqrt(delta)) / (2 * valorA);
+            x2 = (-valorB - Math.sqrt(delta)) / (2 * valorA);
+            System.out.print("As raízes da função de segundo grau são equivalentes a " + df.format(x1) + " e " + df.format(x2) + ".");
+        }
+        teclado.close();
+    }
+}
