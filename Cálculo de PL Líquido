@@ -1,0 +1,30 @@
+import java.util.Scanner;
+public class C06EX07 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        double salario, valorFixo, PLBruto, PLLiquido = 0;
+        System.out.print("Informe o valor do salário do empregado em reais: ");
+        salario = teclado.nextDouble();
+        if (salario <= 300) {
+            valorFixo = 500;
+            PLBruto = valorFixo + salario * 0.7;
+            double impostoRenda = 0.25 * PLBruto;
+            PLLiquido = PLBruto - impostoRenda;
+            teclado.close();
+        } else if (salario > 300 && salario <= 1000) {
+            valorFixo = 200;
+            PLBruto = valorFixo + salario * 0.5;
+            double impostoRenda = 0.25 * PLBruto;
+            PLLiquido = PLBruto - impostoRenda;
+            teclado.close();
+        } else if (salario > 1000) {
+            valorFixo = 0;
+            PLBruto = valorFixo + salario * 0.3;
+            double impostoRenda = 0.25 * PLBruto;
+            PLLiquido = PLBruto - impostoRenda;
+            teclado.close();
+        }
+        System.out.print("O PL Líquido de acordo com o salário do funcionário é igual a " + PLLiquido + ".");
+        teclado.close();
+    }
+}
