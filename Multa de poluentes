@@ -1,0 +1,24 @@
+import java.util.Scanner;
+import java.text.DecimalFormat;
+public class C06EX02 {
+    public static void main(String[] args) {
+        Scanner teclado = new Scanner(System.in);
+        DecimalFormat df = new DecimalFormat("0.00");
+        double quantidadePoluentes, multa = 0;
+        System.out.print("Informe a quantidade de poluentes emitidos pela empresa em mg/(t*m2) : ");
+        quantidadePoluentes = teclado.nextDouble();
+        if (quantidadePoluentes <= 1500) {
+            System.out.print("A empresa está isenta de multas.");
+            teclado.close();
+        } else if (quantidadePoluentes <= 3500) {
+            multa = 3000;
+            System.out.print("A multa aplicada é igual a " + multa + ".");
+            teclado.close();
+        } else if (quantidadePoluentes > 3500) {
+            multa = 5000 * quantidadePoluentes;
+            System.out.print("A multa aplicada é igual a R$" + df.format(multa) + ".");
+            teclado.close();
+        }
+
+    }
+}
